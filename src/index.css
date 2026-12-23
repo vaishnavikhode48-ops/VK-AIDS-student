@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-canvas: #F6F8FA;
+  --color-surface: #FFFFFF;
+  --color-ink: #1C2A36;
+  --color-ink-secondary: #4E6273;
+  --color-ink-muted: #64748B;
+  --color-steel: #4C7594;
+  --color-steel-dark: #3B5F7A;
+  --color-steel-soft: #ECF2F6;
+  --color-coral: #E07A5F;
+  --color-coral-dark: #C25A3F;
+  --color-coral-soft: #FDF1ED;
+  --color-success: #2A8562;
+  --color-success-dark: #1E6A4D;
+  --color-success-soft: #EAF5F0;
+}
+
+:root {
+  color-scheme: light;
+  --shadow-soft: 0 10px 30px -12px rgba(45, 72, 95, 0.14), 0 2px 6px rgba(45, 72, 95, 0.05);
+  --shadow-card: 0 6px 24px -8px rgba(45, 72, 95, 0.12), 0 1px 3px rgba(45, 72, 95, 0.05);
+  --shadow-float: 0 18px 42px -12px rgba(28, 42, 54, 0.22);
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: #F6F8FA;
+  color: #1C2A36;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-float {
+  box-shadow: var(--shadow-float);
+}
+
+.glass-surface {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-modal {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-toast-in {
+  animation: toastIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
